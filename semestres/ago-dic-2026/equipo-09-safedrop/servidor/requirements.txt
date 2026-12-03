@@ -1,0 +1,9 @@
+# Entorno completo. Instalar torch y torchvision CPU por separado (ver README).
+opencv-python
+numpy
+pyzbar
+paho-mqtt>=2.0,<3.0
+qrcode[pil]
+requests
+ultralytics==8.4.220
+firebase-admin==7.8.0
