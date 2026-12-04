@@ -1,0 +1,27 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "estado_actual": {
+      ".read": "auth != null",
+      ".write": "auth != null",
+      "actual": {
+        ".validate": "newData.hasChildren(['actualizado_en', 'ax', 'ay', 'az', 'bpm', 'buzzer', 'hum', 'ir', 'lat', 'lon', 'mascota', 'red', 'satellites', 'spo2', 'temp'])",
+        "lat": { ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90" },
+        "lon": { ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180" },
+        "temp": { ".validate": "newData.isNumber() && newData.val() >= -10 && newData.val() <= 60" },
+        "hum": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+        "bpm": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 250" },
+        "spo2": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+        "buzzer": { ".validate": "newData.isNumber() && (newData.val() == 0 || newData.val() == 1)" }
+      }
+    },
+    "eventos": {
+      ".read": "auth != null",
+      "$eventoId": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['detalle', 'fecha', 'mascota', 'tipo'])"
+      }
+    }
+  }
+}
